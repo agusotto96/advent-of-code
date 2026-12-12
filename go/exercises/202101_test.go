@@ -1,4 +1,4 @@
-package main
+package exercises
 
 import (
 	"testing"
@@ -13,7 +13,7 @@ func Test202101(t *testing.T) {
 		{"part_1", 1, 1655},
 		{"part_2", 3, 1683},
 	}
-	depths, err := depths("../inputs/202101.txt")
+	depths, err := depths("../../inputs/202101.txt")
 	if err != nil {
 		t.Fatalf("failed to read depths: %v", err)
 	}

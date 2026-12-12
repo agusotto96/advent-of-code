@@ -1,4 +1,4 @@
-package main
+package exercises
 
 import (
 	"bytes"
@@ -10,7 +10,7 @@ import (
 
 func Test202501(t *testing.T) {
 	example := "L68\nL30\nR48\nL5\nR60\nL55\nL1\nL99\nR14\nL82\n"
-	input, err := os.ReadFile("../inputs/202501.txt")
+	input, err := os.ReadFile("../../inputs/202501.txt")
 	if err != nil {
 		t.Fatalf("failed to read input file: %v", err)
 	}
