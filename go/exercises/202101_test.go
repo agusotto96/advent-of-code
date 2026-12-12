@@ -1,7 +1,10 @@
 package exercises
 
 import (
+	"os"
 	"testing"
+
+	"adventofcode/utils"
 )
 
 func Test202101(t *testing.T) {
@@ -13,7 +16,12 @@ func Test202101(t *testing.T) {
 		{"part_1", 1, 1655},
 		{"part_2", 3, 1683},
 	}
-	depths, err := depths("../../inputs/202101.txt")
+	input, err := os.Open("../../inputs/202101.txt")
+	if err != nil {
+		t.Fatalf("failed to open input file: %v", err)
+	}
+	defer input.Close()
+	depths, err := utils.ReadInt64s(input, 10000)
 	if err != nil {
 		t.Fatalf("failed to read depths: %v", err)
 	}
