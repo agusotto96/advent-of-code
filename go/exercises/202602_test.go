@@ -18,7 +18,7 @@ func Test202602Examples(t *testing.T) {
 		{"example_4", "vvvvvv", 35},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
-			got := process(tt.program)
+			got := robotDistance(tt.program)
 			if got != tt.want {
 				t.Errorf("distance = %d; want %d", got, tt.want)
 			}
@@ -33,7 +33,7 @@ func Test202602RealInput(t *testing.T) {
 	}
 	t.Run("part_1", func(t *testing.T) {
 		const want = 3337
-		got := process(strings.TrimSpace(string(input)))
+		got := robotDistance(strings.TrimSpace(string(input)))
 		if got != want {
 			t.Errorf("distance = %d; want %d", got, want)
 		}

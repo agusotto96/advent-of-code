@@ -1,18 +1,18 @@
 package exercises
 
-var waypoints = []rune("roygbv")
+var colors = []rune("roygbv")
 
-func process(program string) int {
+func robotDistance(program string) int {
 	var distance int
 	var i int
 	for _, next := range program {
-		if next == waypoints[i] {
-			distance += len(waypoints)
+		if next == colors[i] {
+			distance += len(colors)
 		}
-		for next != waypoints[i] {
+		for next != colors[i] {
 			distance++
 			i++
-			if i == len(waypoints) {
+			if i == len(colors) {
 				i = 0
 			}
 		}
