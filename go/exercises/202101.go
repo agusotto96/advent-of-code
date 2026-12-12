@@ -1,17 +1,16 @@
 package exercises
 
+// depthIncrements counts increases between consecutive window sums in O(N) time.
+// Nonpositive window sizes or fewer than two complete windows yield zero.
 func depthIncrements(depths []int64, windowSize int) int {
+	if windowSize <= 0 {
+		return 0
+	}
 	var increments int
-	var lastDepth int64
-	for i := 0; i <= len(depths)-windowSize; i++ {
-		var depth int64
-		for _, d := range depths[i : i+windowSize] {
-			depth += d
-		}
-		if i != 0 && depth > lastDepth {
+	for i := range len(depths) - windowSize {
+		if depths[i] < depths[i+windowSize] {
 			increments++
 		}
-		lastDepth = depth
 	}
 	return increments
 }
