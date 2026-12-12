@@ -15,13 +15,20 @@ var (
 	ErrEmptyProduct = errors.New("cannot compute product of an empty slice")
 	// ErrProductOverflow indicates that an intermediate product exceeds int64's range.
 	ErrProductOverflow = errors.New("product overflows int64")
+	// ErrInputLimitExceeded indicates that the input contains too many records.
+	ErrInputLimitExceeded = errors.New("input record limit exceeded")
 )
 
-func containers(r io.Reader) ([]int64, error) {
+// readContainers reads at most maxRecords integers, one per line.
+// A zero limit accepts only empty input. Errors return no partial results.
+func readContainers(r io.Reader, maxRecords uint) ([]int64, error) {
 	var containers []int64
 	scanner := bufio.NewScanner(r)
 	lineNumber := 0
 	for scanner.Scan() {
+		if uint(len(containers)) >= maxRecords {
+			return nil, fmt.Errorf("%w: maximum %d records", ErrInputLimitExceeded, maxRecords)
+		}
 		lineNumber++
 		line := scanner.Text()
 		container, err := strconv.ParseInt(line, 10, 64)
@@ -30,7 +37,10 @@ func containers(r io.Reader) ([]int64, error) {
 		}
 		containers = append(containers, container)
 	}
-	return containers, scanner.Err()
+	if err := scanner.Err(); err != nil {
+		return nil, err
+	}
+	return containers, nil
 }
 
 // frequencyProduct returns the product of up to n distinct containers selected
@@ -101,7 +111,7 @@ func product(values []int64) (int64, error) {
 		// If either operand is zero, no case matches: the product is safely zero.
 		// Every divisor above is nonzero, and none computes MinInt64 / -1.
 		if overflow {
-			return 0, ErrProductOverflow
+			return 0, fmt.Errorf("%w: %d * %d", ErrProductOverflow, result, value)
 		}
 		result *= value
 	}

@@ -1,7 +1,6 @@
 package main
 
 import (
-	"bytes"
 	"errors"
 	"io"
 	"math"
@@ -25,9 +24,43 @@ func TestContainersValidInput(t *testing.T) {
 		{"int64 boundaries", "-9223372036854775808\n9223372036854775807", []int64{math.MinInt64, math.MaxInt64}},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
-			got, err := containers(strings.NewReader(tt.input))
+			got, err := readContainers(strings.NewReader(tt.input), 3)
 			if err != nil {
 				t.Fatal(err)
+			}
+			if !slices.Equal(got, tt.want) {
+				t.Errorf("containers = %v; want %v", got, tt.want)
+			}
+		})
+	}
+}
+
+func TestContainersRecordLimit(t *testing.T) {
+	for _, tt := range []struct {
+		name    string
+		input   string
+		limit   uint
+		want    []int64
+		wantErr error
+	}{
+		{"zero empty", "", 0, nil, nil},
+		{"zero nonempty", "1\n", 0, nil, ErrInputLimitExceeded},
+		{"below limit", "1\n2\n", 3, []int64{1, 2}, nil},
+		{"exact limit", "1\n2\n", 2, []int64{1, 2}, nil},
+		{"exact without newline", "1\n2", 2, []int64{1, 2}, nil},
+		{"above limit", "1\n2\n3\n", 2, nil, ErrInputLimitExceeded},
+		{"above without newline", "1\n2\n3", 2, nil, ErrInputLimitExceeded},
+		{"repeated records count", "1\n1\n1\n", 2, nil, ErrInputLimitExceeded},
+		{"limit checked before parsing extra record", "1\ninvalid\n", 1, nil, ErrInputLimitExceeded},
+		{"large configured limit", "1\n", ^uint(0), []int64{1}, nil},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			got, err := readContainers(strings.NewReader(tt.input), tt.limit)
+			if !errors.Is(err, tt.wantErr) {
+				t.Fatalf("error = %v; want %v", err, tt.wantErr)
+			}
+			if tt.wantErr != nil && got != nil {
+				t.Fatalf("expected no partial results, got %v", got)
 			}
 			if !slices.Equal(got, tt.want) {
 				t.Errorf("containers = %v; want %v", got, tt.want)
@@ -46,7 +79,7 @@ func TestContainersParseErrors(t *testing.T) {
 		{"out of range", "12\n9223372036854775808\n34\n", strconv.ErrRange},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
-			_, err := containers(strings.NewReader(tt.input))
+			_, err := readContainers(strings.NewReader(tt.input), 3)
 			if !errors.Is(err, tt.cause) {
 				t.Fatalf("error = %v; want wrapped %v", err, tt.cause)
 			}
@@ -64,7 +97,10 @@ func TestContainersParseErrors(t *testing.T) {
 func TestContainersReadError(t *testing.T) {
 	wantErr := errors.New("reader failed")
 	r := io.MultiReader(strings.NewReader("12\n"), iotest.ErrReader(wantErr))
-	_, err := containers(r)
+	got, err := readContainers(r, 1)
+	if got != nil {
+		t.Errorf("expected no partial results, got %v", got)
+	}
 	if !errors.Is(err, wantErr) {
 		t.Fatalf("error = %v; want %v", err, wantErr)
 	}
@@ -81,7 +117,7 @@ func Test202601Examples(t *testing.T) {
 		{"least", false, 193050},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
-			values, err := containers(strings.NewReader(example))
+			values, err := readContainers(strings.NewReader(example), 100)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -97,11 +133,12 @@ func Test202601Examples(t *testing.T) {
 }
 
 func Test202601Input(t *testing.T) {
-	input, err := os.ReadFile("../inputs/202601.txt")
+	input, err := os.Open("../inputs/202601.txt")
 	if err != nil {
 		t.Fatal(err)
 	}
-	values, err := containers(bytes.NewReader(input))
+	defer input.Close()
+	values, err := readContainers(input, 10000)
 	if err != nil {
 		t.Fatal(err)
 	}
