@@ -1,2 +1,34 @@
 # Advent of Code
-This repository contains my attempt at solving the Advent of Code puzzles using multiple programming languages, somewhat like a programming Rosetta Stone. The goal is to explore each language’s unique constructs, paradigms, and idiomatic approaches, while experimenting with different algorithms and data structures.
+
+Advent of Code solutions in Go, Kotlin, Rust, Gleam, and Haskell.
+
+## Setup
+
+Install [mise](https://mise.jdx.dev/getting-started.html), then run from the repository root:
+
+```sh
+mise trust
+mise install
+```
+
+Tool versions are defined in [mise.toml](mise.toml).
+
+## Tests
+
+Run all tests:
+
+```sh
+mise run test
+```
+
+All language suites finish even if one fails. Failures are shown in the terminal and return a nonzero exit code.
+
+Run tests for one language:
+
+```sh
+mise run test:go
+mise run test:kotlin
+mise run test:rust
+mise run test:gleam
+mise run test:haskell
+```

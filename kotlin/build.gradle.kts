@@ -1,5 +1,11 @@
+import org.gradle.api.tasks.testing.logging.TestExceptionFormat
+
 plugins {
-    kotlin("jvm") version "2.3.10"
+    kotlin("jvm") version "2.5.0"
+}
+
+kotlin {
+    jvmToolchain(25)
 }
 
 repositories {
@@ -12,4 +18,10 @@ dependencies {
 
 tasks.test {
     useJUnitPlatform()
+
+    testLogging {
+        events("failed")
+        exceptionFormat = TestExceptionFormat.FULL
+        displayGranularity = 2
+    }
 }

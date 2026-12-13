@@ -1,0 +1,41 @@
+[tools]
+go = "1.27.5"
+java = "temurin-25.0.5.1+2.0.LTS"
+# Keep Gleam before Rust: Cargo may also have an older Gleam binary.
+gleam = "1.19.2"
+rust = "1.100.1"
+erlang = "29.2"
+ghc = "9.14.2"
+cabal = { version = "3.18.2.0", postinstall = { run = "cabal update", when = "always" } }
+
+[plugins]
+ghc = "https://github.com/mise-plugins/mise-ghcup.git"
+
+[tasks.test]
+description = "Run tests for all languages"
+run = 'mise run --continue-on-error --output summary "test:*"'
+
+[tasks."test:go"]
+description = "Run Go tests"
+dir = "{{config_root}}/go"
+run = "go test ./..."
+
+[tasks."test:kotlin"]
+description = "Run Kotlin tests"
+dir = "{{config_root}}/kotlin"
+run = "./gradlew test"
+
+[tasks."test:rust"]
+description = "Run Rust tests"
+dir = "{{config_root}}/rust"
+run = "cargo test --locked --no-fail-fast"
+
+[tasks."test:gleam"]
+description = "Run Gleam tests"
+dir = "{{config_root}}/gleam"
+run = "gleam test"
+
+[tasks."test:haskell"]
+description = "Run Haskell tests"
+dir = "{{config_root}}/haskell"
+run = "cabal test --test-show-details=direct"
