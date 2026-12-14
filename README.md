@@ -6,19 +6,19 @@ Advent of Code solutions in Go, Kotlin, Rust, Gleam, and Haskell.
 
 ### Dev Container
 
-On Linux or macOS, install Git, Docker and VS Code (`code` on your PATH). Docker must be running and accessible without `sudo`.
+On Linux or macOS, install Git, Docker, VS Code (`code` on your PATH), and its Dev Containers extension. Docker must run locally and be accessible without `sudo`.
 
 ```sh
 git clone https://github.com/agusotto96/advent-of-code.git
 cd advent-of-code
-./dev
+code .
 ```
 
-`./dev` installs the Dev Containers extension if needed and opens VS Code inside the container. Your checkout is mounted directly: edits appear in your local files. Compilers and language servers are installed inside Docker.
+Select **Dev Containers: Reopen in Container** from the Command Palette (`F1`). Your checkout is mounted directly: edits appear in your local files. Compilers and language servers are installed inside Docker.
 
-The first setup can take several minutes. Run `./dev` again to reopen the environment. Rebuilding preserves your source files but reinstalls the tools.
+The first setup can take several minutes. Rebuilding preserves your source files but reinstalls the tools.
 
-Tested on Linux with rootless Docker. The launcher also selects the container user for conventional Docker, but that setup and macOS have not been tested.
+Docker must allow the container user to write to the mounted checkout. Rootless Docker may require a local user configuration.
 
 ### Without Docker
 
