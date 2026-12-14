@@ -1,9 +1,10 @@
 [tools]
 go = "1.27.5"
+"go:golang.org/x/tools/gopls" = "0.25.0"
 java = "temurin-25.0.5.1+2.0.LTS"
 # Keep Gleam before Rust: Cargo may also have an older Gleam binary.
 gleam = "1.19.2"
-rust = "1.100.1"
+rust = { version = "1.100.1", components = ["rust-src"] }
 erlang = "29.2"
 # Keep GHC compatible with Haskell Language Server.
 ghc = "9.14.1"

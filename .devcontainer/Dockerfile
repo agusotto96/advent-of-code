@@ -24,6 +24,7 @@ USER vscode
 COPY --chown=vscode:vscode mise.toml /home/vscode/.config/mise/config.toml
 # Remove download caches in this layer so they are not stored in the image.
 RUN mise trust "$MISE_GLOBAL_CONFIG_FILE" && mise install \
+    && go clean -cache -modcache \
     && mise cache clear \
     && rm -rf "$MISE_DATA_DIR/plugins/ghc/.ghcup/cache" \
               "$MISE_DATA_DIR/plugins/hls/.ghcup/cache"
