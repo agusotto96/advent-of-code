@@ -10,7 +10,7 @@ Install Docker, VS Code and the Dev Containers extension. Docker must be accessi
 
 Run **Dev Containers: Clone Repository in Container Volume** in VS Code and enter this repository's URL. This keeps a separate working copy in a Docker volume and avoids host file permission issues with rootless Docker.
 
-The first setup installs the tools and extensions and can take several minutes. Once connected, open `advent-of-code.code-workspace` inside the container. Changes persist in the volume; use Git to share them with other checkouts.
+The first setup installs the tools and extensions and can take several minutes. The editor detects each language project from the repository root. Your code persists across container rebuilds.
 
 With Docker Desktop or rootful Docker, you can also open a local checkout and run **Dev Containers: Reopen in Container**.
 
@@ -27,10 +27,10 @@ Tool versions are defined in [mise.toml](mise.toml).
 
 ## VS Code
 
-Open the workspace so each language extension can find its project:
+Open the repository root:
 
 ```sh
-mise exec -- code advent-of-code.code-workspace
+mise exec -- code .
 ```
 
 Install the recommended extensions when prompted.

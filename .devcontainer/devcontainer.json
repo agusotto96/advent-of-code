@@ -17,7 +17,9 @@
                 "haskell.haskell"
             ],
             "settings": {
-                "haskell.manageHLS": "PATH"
+                "remote.autoForwardPorts": false,
+                "haskell.manageHLS": "PATH",
+                "haskell.serverExecutablePath": "haskell-language-server-wrapper"
             }
         }
     }
