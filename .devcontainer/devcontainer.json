@@ -1,0 +1,24 @@
+{
+    "name": "Advent of Code",
+    "build": {
+        "dockerfile": "Dockerfile"
+    },
+    "remoteUser": "vscode",
+    "init": true,
+    "postCreateCommand": "mise trust && mise install",
+    "waitFor": "postCreateCommand",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "golang.go",
+                "jetbrains.kotlin-server",
+                "rust-lang.rust-analyzer",
+                "gleam.gleam",
+                "haskell.haskell"
+            ],
+            "settings": {
+                "haskell.manageHLS": "PATH"
+            }
+        }
+    }
+}

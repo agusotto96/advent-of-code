@@ -4,6 +4,18 @@ Advent of Code solutions in Go, Kotlin, Rust, Gleam, and Haskell.
 
 ## Setup
 
+### Dev Container
+
+Install Docker, VS Code and the Dev Containers extension. Docker must be accessible to VS Code without an interactive `sudo` prompt.
+
+Run **Dev Containers: Clone Repository in Container Volume** in VS Code and enter this repository's URL. This keeps a separate working copy in a Docker volume and avoids host file permission issues with rootless Docker.
+
+The first setup installs the tools and extensions and can take several minutes. Once connected, open `advent-of-code.code-workspace` inside the container. Changes persist in the volume; use Git to share them with other checkouts.
+
+With Docker Desktop or rootful Docker, you can also open a local checkout and run **Dev Containers: Reopen in Container**.
+
+### Local setup
+
 Install [mise](https://mise.jdx.dev/getting-started.html), then run from the repository root:
 
 ```sh
