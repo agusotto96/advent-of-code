@@ -24,9 +24,11 @@ RUN set -eu; \
     rm "$mise_archive" SHASUMS256.txt
 
 RUN useradd --create-home --uid 1000 --shell /bin/bash vscode \
-    && echo 'eval "$(mise activate bash --shims)"' >> /home/vscode/.bashrc
+    && echo 'eval "$(mise activate bash --shims)"' >> /home/vscode/.bashrc \
+    && echo 'eval "$(mise activate bash --shims)"' >> /root/.bashrc
 
 ENV LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8
-ENV PATH="/home/vscode/.local/share/mise/shims:/home/vscode/.cargo/bin:${PATH}"
+ENV MISE_DATA_DIR=/home/vscode/.local/share/mise
+ENV PATH="/home/vscode/.local/share/mise/shims:${PATH}"
 
 USER vscode

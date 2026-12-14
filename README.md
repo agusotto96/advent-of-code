@@ -6,15 +6,21 @@ Advent of Code solutions in Go, Kotlin, Rust, Gleam, and Haskell.
 
 ### Dev Container
 
-Install Docker, VS Code and the Dev Containers extension. Docker must be accessible to VS Code without an interactive `sudo` prompt.
+On Linux or macOS, install Git, Docker and VS Code (`code` on your PATH). Docker must be running and accessible without `sudo`.
 
-Run **Dev Containers: Clone Repository in Container Volume** in VS Code and enter this repository's URL. This keeps a separate working copy in a Docker volume and avoids host file permission issues with rootless Docker.
+```sh
+git clone https://github.com/agusotto96/advent-of-code.git
+cd advent-of-code
+./dev
+```
 
-The first setup installs the tools and extensions and can take several minutes. The editor detects each language project from the repository root. Your code persists across container rebuilds.
+`./dev` installs the Dev Containers extension if needed and opens VS Code inside the container. Your checkout is mounted directly: edits appear in your local files. Compilers and language servers are installed inside Docker.
 
-With Docker Desktop or rootful Docker, you can also open a local checkout and run **Dev Containers: Reopen in Container**.
+The first setup can take several minutes. Run `./dev` again to reopen the environment. Rebuilding preserves your source files but reinstalls the tools.
 
-### Local setup
+Tested on Linux with rootless Docker. The launcher also selects the container user for conventional Docker, but that setup and macOS have not been tested.
+
+### Without Docker
 
 Install [mise](https://mise.jdx.dev/getting-started.html), then run from the repository root:
 
@@ -24,8 +30,6 @@ mise install
 ```
 
 Tool versions are defined in [mise.toml](mise.toml).
-
-## VS Code
 
 Open the repository root:
 
@@ -37,7 +41,7 @@ Install the recommended extensions when prompted.
 
 ## Tests
 
-Run all tests:
+In the container's terminal (or after the setup without Docker), run all tests:
 
 ```sh
 mise run test

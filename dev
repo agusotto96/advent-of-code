@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+for tool in docker code; do
+    if ! command -v "$tool" >/dev/null 2>&1; then
+        echo "Missing $tool. Install Docker and VS Code before running ./dev." >&2
+        exit 1
+    fi
+done
+
+repo_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
+case "$repo_dir" in
+    *$'\n'*|*$'\r'*) echo "Repository paths containing line breaks are not supported." >&2; exit 1 ;;
+esac
+
+if ! security_options=$(docker info --format '{{json .SecurityOptions}}'); then
+    echo "Docker must be running and accessible without sudo." >&2
+    exit 1
+fi
+
+docker_context=$(docker context show)
+docker_endpoint=$(docker context inspect "$docker_context" --format '{{.Endpoints.docker.Host}}')
+if [[ -n "${DOCKER_HOST:-}" && -z "${DOCKER_CONTEXT:-}" ]]; then
+    docker_endpoint=$DOCKER_HOST
+fi
+case "$docker_endpoint" in
+    unix://*|npipe://*) ;;
+    *) echo "./dev requires a local Docker daemon to mount this checkout." >&2; exit 1 ;;
+esac
+
+# Keep machine-specific user selection out of the shared configuration.
+config_file="$repo_dir/.devcontainer/.devcontainer.json"
+if [[ "$security_options" == *'name=rootless'* ]]; then
+    # Container root maps to the host user under rootless Docker.
+    sed 's/"remoteUser": "vscode",/"remoteUser": "root", "containerUser": "root", "updateRemoteUserUID": false,/' \
+        "$repo_dir/.devcontainer/devcontainer.json" > "$config_file"
+else
+    cp "$repo_dir/.devcontainer/devcontainer.json" "$config_file"
+fi
+
+code --install-extension ms-vscode-remote.remote-containers
+
+json_escape() {
+    local value=${1//\\/\\\\}
+    value=${value//\"/\\\"}
+    printf '%s' "$value"
+}
+
+# Dev Containers accepts a hex-encoded connection description in the URI.
+connection=$(printf '{"hostPath":"%s","settings":{"host":"%s"},"configFile":{"scheme":"file","path":"%s"}}' \
+    "$(json_escape "$repo_dir")" "$(json_escape "$docker_endpoint")" "$(json_escape "$config_file")")
+authority=$(printf '%s' "$connection" | od -An -tx1 | tr -d ' \n')
+exec code --folder-uri "vscode-remote://dev-container+$authority/workspaces/advent-of-code"

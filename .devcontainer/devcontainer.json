@@ -4,8 +4,14 @@
         "dockerfile": "Dockerfile"
     },
     "remoteUser": "vscode",
+    "workspaceFolder": "/workspaces/advent-of-code",
+    "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/advent-of-code,type=bind",
+    "remoteEnv": {
+        "MISE_GLOBAL_CONFIG_FILE": "/workspaces/advent-of-code/mise.toml",
+        "MISE_GLOBAL_CONFIG_ROOT": "/workspaces/advent-of-code"
+    },
     "init": true,
-    "postCreateCommand": "mise trust && mise install",
+    "postCreateCommand": "mise trust && mise install && cd gleam && mise exec -- gleam clean",
     "waitFor": "postCreateCommand",
     "customizations": {
         "vscode": {
