@@ -13,6 +13,16 @@ mise install
 
 Tool versions are defined in [mise.toml](mise.toml).
 
+## VS Code
+
+Open the workspace so each language extension can find its project:
+
+```sh
+mise exec -- code advent-of-code.code-workspace
+```
+
+Install the recommended extensions when prompted.
+
 ## Tests
 
 Run all tests:

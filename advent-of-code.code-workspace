@@ -1,0 +1,22 @@
+{
+    "folders": [
+        { "name": "Repository", "path": "." },
+        { "name": "Go", "path": "go" },
+        { "name": "Kotlin", "path": "kotlin" },
+        { "name": "Rust", "path": "rust" },
+        { "name": "Gleam", "path": "gleam" },
+        { "name": "Haskell", "path": "haskell" }
+    ],
+    "settings": {
+        "haskell.manageHLS": "PATH"
+    },
+    "extensions": {
+        "recommendations": [
+            "golang.go",
+            "jetbrains.kotlin-server",
+            "rust-lang.rust-analyzer",
+            "gleam.gleam",
+            "haskell.haskell"
+        ]
+    }
+}
