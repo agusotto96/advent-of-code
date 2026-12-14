@@ -1,9 +1,10 @@
-FROM ubuntu:22.04
+FROM mcr.microsoft.com/devcontainers/base:ubuntu24.04
+
+USER root
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    ca-certificates curl git openssh-client build-essential pkg-config \
-    libgmp-dev libffi-dev libncurses-dev libssl-dev xz-utils unzip locales \
-    && locale-gen en_US.UTF-8 \
+    build-essential pkg-config \
+    libgmp-dev libffi-dev libncurses-dev libssl-dev \
     && rm -rf /var/lib/apt/lists/*
 
 ARG MISE_VERSION=2026.12.7
@@ -23,12 +24,17 @@ RUN set -eu; \
     tar -xzf "$mise_archive" -C /usr/local/bin --strip-components=2 mise/bin/mise; \
     rm "$mise_archive" SHASUMS256.txt
 
-RUN useradd --create-home --uid 1000 --shell /bin/bash vscode \
-    && echo 'eval "$(mise activate bash --shims)"' >> /home/vscode/.bashrc \
+RUN echo 'eval "$(mise activate bash --shims)"' >> /home/vscode/.bashrc \
     && echo 'eval "$(mise activate bash --shims)"' >> /root/.bashrc
 
-ENV LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8
 ENV MISE_DATA_DIR=/home/vscode/.local/share/mise
+ENV CARGO_HOME=/home/vscode/.cargo RUSTUP_HOME=/home/vscode/.rustup
+ENV CABAL_DIR=/home/vscode/.cabal
+ENV MISE_GLOBAL_CONFIG_FILE=/home/vscode/.config/mise/config.toml
 ENV PATH="/home/vscode/.local/share/mise/shims:${PATH}"
 
 USER vscode
+
+# Keep exercise changes out of the tool installation layer.
+COPY --chown=vscode:vscode mise.toml /home/vscode/.config/mise/config.toml
+RUN mise trust "$MISE_GLOBAL_CONFIG_FILE" && mise install

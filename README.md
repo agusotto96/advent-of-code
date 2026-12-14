@@ -16,7 +16,7 @@ code .
 
 Select **Dev Containers: Reopen in Container** from the Command Palette (`F1`). Your checkout is mounted directly: edits appear in your local files. Compilers and language servers are installed inside Docker.
 
-The first setup can take several minutes. Rebuilding preserves your source files but reinstalls the tools.
+The first build installs the tools defined in `mise.toml` and can take several minutes. Subsequent builds reuse Docker's cached layers when their inputs are unchanged. After changing tool versions, run **Dev Containers: Rebuild Container**.
 
 Docker must allow the container user to write to the mounted checkout. Rootless Docker may require a local user configuration.
 
