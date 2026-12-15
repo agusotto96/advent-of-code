@@ -22,9 +22,16 @@ USER vscode
 
 # Keep exercise changes out of the tool installation layer.
 COPY --chown=vscode:vscode mise.toml /home/vscode/.config/mise/config.toml
-# Remove download caches in this layer so they are not stored in the image.
-RUN mise trust "$MISE_GLOBAL_CONFIG_FILE" && mise install \
-    && go clean -cache -modcache \
-    && mise cache clear \
-    && rm -rf "$MISE_DATA_DIR/plugins/ghc/.ghcup/cache" \
-              "$MISE_DATA_DIR/plugins/hls/.ghcup/cache"
+# Install one tool at a time and clean up before starting the next one to
+# limit peak disk usage. Keep cleanup in this layer to avoid storing caches.
+RUN set -eu; \
+    mise trust "$MISE_GLOBAL_CONFIG_FILE"; \
+    for tool in go go:golang.org/x/tools/gopls java rust gleam erlang ghc hls cabal; do \
+        mise install "$tool"; \
+        case "$tool" in \
+            go:golang.org/x/tools/gopls) go clean -cache -modcache ;; \
+            ghc|hls) rm -rf "$MISE_DATA_DIR/plugins/$tool/.ghcup/cache" ;; \
+        esac; \
+        mise cache clear; \
+        rm -rf "$MISE_DATA_DIR/downloads"; \
+    done
