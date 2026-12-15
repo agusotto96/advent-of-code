@@ -1,6 +1,6 @@
 # Advent of Code
 
-Advent of Code solutions in Go, Kotlin, Rust, Gleam, and Haskell.
+Advent of Code solutions in Go, Kotlin, and Rust.
 
 ## Setup
 
@@ -55,6 +55,4 @@ Run tests for one language:
 mise run test:go
 mise run test:kotlin
 mise run test:rust
-mise run test:gleam
-mise run test:haskell
 ```

@@ -12,21 +12,17 @@
         "MISE_GLOBAL_CONFIG_ROOT": "/workspaces/advent-of-code"
     },
     "init": true,
-    "postCreateCommand": "mise trust && cd gleam && mise exec -- gleam clean",
+    "postCreateCommand": "mise trust",
     "waitFor": "postCreateCommand",
     "customizations": {
         "vscode": {
             "extensions": [
                 "golang.go",
                 "jetbrains.kotlin-server",
-                "rust-lang.rust-analyzer",
-                "gleam.gleam",
-                "haskell.haskell"
+                "rust-lang.rust-analyzer"
             ],
             "settings": {
-                "remote.autoForwardPorts": false,
-                "haskell.manageHLS": "PATH",
-                "haskell.serverExecutablePath": "haskell-language-server-wrapper"
+                "remote.autoForwardPorts": false
             }
         }
     }

@@ -2,18 +2,7 @@
 go = "1.27.5"
 "go:golang.org/x/tools/gopls" = "0.25.0"
 java = "temurin-25.0.5.1+2.0.LTS"
-# Keep Gleam before Rust: Cargo may also have an older Gleam binary.
-gleam = "1.19.2"
 rust = { version = "1.100.1", components = ["rust-src"] }
-erlang = "29.2"
-# Keep GHC compatible with Haskell Language Server.
-ghc = "9.14.1"
-hls = "2.15.0.0"
-cabal = { version = "3.18.2.0", postinstall = { run = "cabal update", when = "always" } }
-
-[plugins]
-ghc = "https://github.com/sestrella/asdf-ghcup.git"
-hls = "https://github.com/sestrella/asdf-ghcup.git"
 
 [tasks.test]
 description = "Run tests for all languages"
@@ -33,14 +22,3 @@ run = "./gradlew test"
 description = "Run Rust tests"
 dir = "{{config_root}}/rust"
 run = "cargo test --locked --no-fail-fast"
-
-[tasks."test:gleam"]
-description = "Run Gleam tests"
-dir = "{{config_root}}/gleam"
-# Nested tasks can put Cargo's older Gleam binary first on PATH.
-run = '"$(mise which gleam)" test'
-
-[tasks."test:haskell"]
-description = "Run Haskell tests"
-dir = "{{config_root}}/haskell"
-run = "cabal test --test-show-details=direct"
