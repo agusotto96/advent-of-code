@@ -1,8 +1,6 @@
 # Advent of Code
 
-Advent of Code solutions in Go, Kotlin, Rust, Gleam, and Haskell.
-
-This repository uses Advent of Code as a playground for learning and experimentation. Each puzzle is an opportunity to explore different languages and programming styles, compare approaches, and understand their trade-offs.
+A polyglot playground for learning and experimentation through Advent of Code. Each puzzle is an opportunity to explore different languages and programming styles, compare approaches, and understand their trade-offs.
 
 Beyond finding the answer, the goal is to practice algorithms and data structures, reason about time and space complexity, and explore error handling, input/output, and testing. It is also a place to try industry practices and development tools, understand where they help, and keep solutions readable and the development experience simple.
 
@@ -19,7 +17,7 @@ Tool versions are defined in [mise.toml](mise.toml).
 
 ## Editor
 
-VS Code is optional. For this polyglot repository, [recommended extensions](.vscode/extensions.json) cover Go, Kotlin, Rust, Gleam, and Haskell, providing language support such as completion, documentation on hover, and code navigation. [Workspace settings](.vscode/settings.json) configure project discovery for Kotlin and Rust and use the Haskell language server installed by mise.
+VS Code is optional. The repository includes [recommended extensions](.vscode/extensions.json) and [workspace settings](.vscode/settings.json) for language support such as completion, documentation on hover, and code navigation.
 
 Open the repository root with the development tools available to VS Code:
 
