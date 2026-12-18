@@ -1,10 +1,10 @@
 # Advent of Code
 
-This repository uses Advent of Code as a starting point to explore, practice, learn, and have fun with programming. Each puzzle is a chance to try a different language, approach a problem from another perspective, or revisit familiar ideas with a better understanding.
+This repository is a place to learn, experiment, and have fun with programming through Advent of Code. Each puzzle offers an opportunity to try a new language, explore a different way of thinking, or take a fresh look at a familiar problem.
 
-The interest goes beyond getting the right answer: how a language shapes the way we think, how algorithms use time and memory, and how choices in structure, abstraction, and error handling affect the quality of our code. Sometimes that means finding a simple solution; other times, it means digging into the details that make an implementation reliable enough to use beyond a puzzle.
+Getting the right answer is only part of the process. We also explore how languages influence the way we solve problems, how algorithmic choices affect performance and memory usage, and how to write clear, well-structured, reliable code. Some solutions focus on simplicity; others explore the abstractions, error handling, and attention to detail needed beyond a puzzle.
 
-There is no single approach that every solution needs to follow. The goal is to experiment, compare trade-offs, and develop better judgment about what makes sense for each problem.
+There is no single style or approach that every solution must follow. The aim is to practice, compare alternatives, understand their trade-offs, and learn when each approach makes sense.
 
 ## Setup
 
