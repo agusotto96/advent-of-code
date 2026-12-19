@@ -61,7 +61,7 @@ fun outputLines(file: File): List<OutputLine> {
             val directoryName = line.split(" ").last()
             outputLines += OutputLine.Directory(directoryName)
         } else {
-            val (fileSize, fileName) = line.split(" ")
+            val [fileSize, fileName] = line.split(" ")
             outputLines += OutputLine.DataFile(fileSize.toInt(), fileName)
         }
     }

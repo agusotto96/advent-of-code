@@ -52,7 +52,7 @@ fun basin(heightmap: Heightmap, lowest: Location, visited: MutableSet<Location> 
 }
 
 fun lowestHeights(heightmap: Heightmap): List<Int> =
-    lowestLocations(heightmap).map { heightmap[it.first][it.second] }
+    lowestLocations(heightmap).map { [row, col] -> heightmap[row][col] }
 
 fun riskLevel(height: Int): Int =
     height + 1

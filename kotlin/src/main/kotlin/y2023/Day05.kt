@@ -53,20 +53,20 @@ fun Almanac(file: File): Almanac {
 }
 
 fun sourceRanges(sources: List<Long>): List<SourceRange> =
-    sources.chunked(2).map { (start, length) -> SourceRange(start, start + length) }
+    sources.chunked(2).map { [start, length] -> SourceRange(start, start + length) }
 
 fun destinationRanges(section: String): List<DestinationRange> =
     section
         .split("\n")
         .filter(String::isNotBlank)
         .map { it.split(" ").map(String::toLong) }
-        .map { (destinationStart, sourceStart, length) ->
+        .map { [destinationStart, sourceStart, length] ->
             DestinationRange(sourceStart, sourceStart + length, destinationStart - sourceStart)
         }
 
 fun transform(source: Long, destinationRanges: List<DestinationRange>): Long =
     destinationRanges
-        .find { source >= it.start && source <= it.end }
+        .find { (val start, val end) -> source in start..end }
         ?.let { source + it.factor }
         ?: source
 
@@ -89,7 +89,7 @@ fun transform(sourceRange: SourceRange, destinationRanges: List<DestinationRange
 
     // FILL GAPS WITH SOURCE
     val gaps = mutableListOf<SourceRange>()
-    intersections.sortBy { (start, _, _) -> start }
+    intersections.sortBy { it.start }
     if (sourceRange.start < intersections.first().start) {
         val gap = SourceRange(sourceRange.start, intersections.first().start - 1)
         gaps.add(gap)
@@ -98,7 +98,7 @@ fun transform(sourceRange: SourceRange, destinationRanges: List<DestinationRange
         val gap = SourceRange(intersections.last().end + 1, sourceRange.end)
         gaps.add(gap)
     }
-    for ((a, b) in intersections.windowed(2)) {
+    for ([a, b] in intersections.windowed(2)) {
         if (b.start - a.end > 1) {
             val gap = SourceRange(a.end + 1, b.start - 1)
             gaps.add(gap)

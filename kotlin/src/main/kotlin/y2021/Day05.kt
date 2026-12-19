@@ -56,7 +56,7 @@ fun verticalPath(line: Line): List<Point> {
 fun diagonalPath(line: Line): List<Point> {
     val xPath = if (line.start.x < line.end.x) line.start.x..line.end.x else line.start.x downTo line.end.x
     val yPath = if (line.start.y < line.end.y) line.start.y..line.end.y else line.start.y downTo line.end.y
-    return xPath.zip(yPath).map { pair -> Point(pair.first, pair.second) }
+    return xPath.zip(yPath).map { [x, y] -> Point(x, y) }
 }
 
 fun lines(file: File): List<Line> =

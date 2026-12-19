@@ -20,7 +20,7 @@ internal class Day07 {
     @Test
     fun part2() {
         val positions = positions(input)
-        val (min, max) = positionRange(positions)!!
+        val [min, max] = positionRange(positions)!!
         val fuelCost = (min..max).minOf { p -> positions.sumOf { incrementalFuelCost(it, p) } }
         assertEquals(101079875, fuelCost)
     }

@@ -13,7 +13,7 @@ fun scratchcards(file: File): List<Scratchcard> =
     file.readLines()
         .map { it.split(" | ") }
         .map {
-            val (id, winningNumbers) = it.first().split(": ")
+            val [id, winningNumbers] = it.first().split(": ")
             val ownedNumbers = it.last()
             Scratchcard(
                 id = id.filter(Char::isDigit).toInt(),
@@ -23,7 +23,7 @@ fun scratchcards(file: File): List<Scratchcard> =
         }
 
 fun points(scratchcard: Scratchcard): Int {
-    val (_, winningNumbers, ownedNumbers) = scratchcard
+    (val winningNumbers, val ownedNumbers) = scratchcard
     val matchingNumbers = ownedNumbers.count(winningNumbers::contains)
     return 2.0.pow(matchingNumbers - 1).toInt()
 }
@@ -31,7 +31,7 @@ fun points(scratchcard: Scratchcard): Int {
 fun totalScratchcards(scratchcards: List<Scratchcard>): Int {
     val copyCounts = mutableMapOf<Int, Int>()
     for (scratchcard in scratchcards) {
-        val (id, winningNumbers, ownedNumbers) = scratchcard
+        (val id, val winningNumbers, val ownedNumbers) = scratchcard
         val matchingNumbers = ownedNumbers.count(winningNumbers::contains)
         val copies = (copyCounts[id] ?: 0) + 1
         for (matchingNumber in 1..matchingNumbers) {

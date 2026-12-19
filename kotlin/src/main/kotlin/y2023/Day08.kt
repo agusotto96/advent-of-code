@@ -14,14 +14,14 @@ fun Maps(file: File): Maps {
         .split("\n")
         .filter(String::isNotBlank)
         .map { it.filter(Char::isLetter).chunked(3) }
-        .associate { (key, left, right) -> key to Pair(left, right) }
+        .associate { [key, left, right] -> key to Pair(left, right) }
     return Maps(instructions, nodes)
 }
 
 fun stepsToEnd(maps: Maps): Int {
     var steps = 0
     var node = maps.nodes.getValue("AAA")
-    for ((_, instruction) in wrappedInstructions(maps.instructions)) {
+    for ([_, instruction] in wrappedInstructions(maps.instructions)) {
         steps++
         val key = if (instruction == 'L') node.first else node.second
         if (key == "ZZZ") {
@@ -45,7 +45,7 @@ fun ghostStepsToEnd(maps: Maps, startingNode: Pair<String, String>): Set<Long> {
     var node = startingNode
     val endingSteps = mutableSetOf<Long>()
     val history = mutableSetOf<Pair<Int, String>>()
-    for ((index, instruction) in wrappedInstructions(maps.instructions)) {
+    for ([index, instruction] in wrappedInstructions(maps.instructions)) {
         steps++
         val key = if (instruction == 'L') node.first else node.second
         if (!history.add(index to key)) {
@@ -62,7 +62,7 @@ fun ghostStepsToEnd(maps: Maps, startingNode: Pair<String, String>): Set<Long> {
 fun wrappedInstructions(instructions: List<Char>): Sequence<Pair<Int, Char>> {
     return sequence {
         while (true) {
-            for ((index, instruction) in instructions.withIndex()) {
+            for ([index, instruction] in instructions.withIndex()) {
                 yield(Pair(index, instruction))
             }
         }

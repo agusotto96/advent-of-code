@@ -22,7 +22,7 @@ fun report(file: File): Report {
 }
 
 fun powerConsumption(report: Report): UInt {
-    val (gamma, epsilon) = rates(report)
+    (val gamma, val epsilon) = rates(report)
     return gamma * epsilon
 }
 

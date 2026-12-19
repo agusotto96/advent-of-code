@@ -14,7 +14,7 @@ internal class Day07 {
         val totalWinnings = hands
             .sorted()
             .withIndex()
-            .sumOf { (index, hand) -> (index + 1) * hand.bid }
+            .sumOf { [index, hand] -> (index + 1) * hand.bid }
         assertEquals(247823654, totalWinnings)
     }
 
@@ -24,7 +24,7 @@ internal class Day07 {
         val totalWinnings = hands
             .sorted()
             .withIndex()
-            .sumOf { (index, hand) -> (index + 1) * hand.bid }
+            .sumOf { [index, hand] -> (index + 1) * hand.bid }
         assertEquals(245461700, totalWinnings)
     }
 

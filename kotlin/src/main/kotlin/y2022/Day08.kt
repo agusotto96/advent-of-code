@@ -11,7 +11,7 @@ fun countVisibleTrees(treeGrid: List<List<Int>>): Int {
     for (i in innerTreeRange) {
         for (j in innerTreeRange) {
             val tree = treeGrid[i][j]
-            val (upTrees, downTrees, leftTrees, rightTrees) = directTrees(i, j, treeGrid)
+            val [upTrees, downTrees, leftTrees, rightTrees] = directTrees(i, j, treeGrid)
             if (isVisible(tree, upTrees, downTrees, leftTrees, rightTrees)) {
                 count++
             }
@@ -50,7 +50,7 @@ fun isVisible(tree: Int, upTrees: List<Int>, downTrees: List<Int>, leftTrees: Li
 
 fun scenicScore(i: Int, j: Int, treeGrid: List<List<Int>>): Int {
     val tree = treeGrid[i][j]
-    val (upTrees, downTrees, leftTrees, rightTrees) = directTrees(i, j, treeGrid)
+    val [upTrees, downTrees, leftTrees, rightTrees] = directTrees(i, j, treeGrid)
     val upViewingDistance = viewingDistance(tree, upTrees)
     val downViewingDistance = viewingDistance(tree, downTrees)
     val leftViewingDistance = viewingDistance(tree, leftTrees)

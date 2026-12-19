@@ -18,7 +18,7 @@ data class Hand(
         if (this.typeStrength < other.typeStrength) {
             return -1
         }
-        for ((thisCardStrength, otherCardStrength) in this.cardStrengths.zip(other.cardStrengths)) {
+        for ([thisCardStrength, otherCardStrength] in this.cardStrengths.zip(other.cardStrengths)) {
             if (thisCardStrength > otherCardStrength) {
                 return 1
             }
@@ -34,7 +34,7 @@ data class Hand(
 fun hands(file: File, jokers: Boolean = false): List<Hand> =
     file.readLines()
         .map { line -> line.split(" ") }
-        .map { (cards, bid) -> Hand(cards.toList(), bid.let(String::toInt), jokers) }
+        .map { [cards, bid] -> Hand(cards.toList(), bid.let(String::toInt), jokers) }
 
 fun handTypeStrength(cards: List<Char>, jokers: Boolean): Int {
     val counts = cards.groupingBy { it }.eachCount().values.toMutableList()

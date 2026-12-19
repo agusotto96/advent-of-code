@@ -21,7 +21,7 @@ fun rawIndications(file: File): List<RawIndication> =
         .map { it.first().single() to it.last().single() }
 
 fun assumedIndications(indications: List<RawIndication>): List<AssumedIndication> =
-    indications.map { Shape(it.first) to Shape(it.second) }
+    indications.map { [opponent, player] -> Shape(opponent) to Shape(player) }
 
 fun Shape(symbol: Char): Shape =
     when (symbol) {
@@ -38,7 +38,7 @@ fun trueIndications(file: File): List<TrueIndication> =
     file.let(::rawIndications).let(::trueIndications)
 
 fun trueIndications(indications: List<RawIndication>): List<TrueIndication> =
-    indications.map { Shape(it.first) to Outcome(it.second) }
+    indications.map { [opponent, outcome] -> Shape(opponent) to Outcome(outcome) }
 
 fun Outcome(symbol: Char): Outcome =
     when (symbol) {

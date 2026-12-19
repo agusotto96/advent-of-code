@@ -110,7 +110,7 @@ fun run(intcodes: MutableList<Int>, noun: Int? = null, verb: Int? = null, vararg
         val opcode = intcode % 100
         when (opcode) {
             ADD -> {
-                val (firstParam, secondParam, thirdParam) = intcodes.subList(i + 1, i + 4)
+                val [firstParam, secondParam, thirdParam] = intcodes.subList(i + 1, i + 4)
                 val firstValue = if (firstParamMode == IMMEDIATE) firstParam else intcodes[firstParam]
                 val secondValue = if (secondParamMode == IMMEDIATE) secondParam else intcodes[secondParam]
                 val result = firstValue + secondValue
@@ -118,7 +118,7 @@ fun run(intcodes: MutableList<Int>, noun: Int? = null, verb: Int? = null, vararg
                 i += 4
             }
             MULTIPLY -> {
-                val (firstParam, secondParam, thirdParam) = intcodes.subList(i + 1, i + 4)
+                val [firstParam, secondParam, thirdParam] = intcodes.subList(i + 1, i + 4)
                 val firstValue = if (firstParamMode == IMMEDIATE) firstParam else intcodes[firstParam]
                 val secondValue = if (secondParamMode == IMMEDIATE) secondParam else intcodes[secondParam]
                 val result = firstValue * secondValue
@@ -137,7 +137,7 @@ fun run(intcodes: MutableList<Int>, noun: Int? = null, verb: Int? = null, vararg
                 i += 2
             }
             JUMP_IF_TRUE -> {
-                val (firstParam, secondParam) = intcodes.subList(i + 1, i + 3)
+                val [firstParam, secondParam] = intcodes.subList(i + 1, i + 3)
                 val firstValue = if (firstParamMode == IMMEDIATE) firstParam else intcodes[firstParam]
                 val secondValue = if (secondParamMode == IMMEDIATE) secondParam else intcodes[secondParam]
                 if (firstValue != 0) {
@@ -147,7 +147,7 @@ fun run(intcodes: MutableList<Int>, noun: Int? = null, verb: Int? = null, vararg
                 }
             }
             JUMP_IF_FALSE -> {
-                val (firstParam, secondParam) = intcodes.subList(i + 1, i + 3)
+                val [firstParam, secondParam] = intcodes.subList(i + 1, i + 3)
                 val firstValue = if (firstParamMode == IMMEDIATE) firstParam else intcodes[firstParam]
                 val secondValue = if (secondParamMode == IMMEDIATE) secondParam else intcodes[secondParam]
                 if (firstValue == 0) {
@@ -157,7 +157,7 @@ fun run(intcodes: MutableList<Int>, noun: Int? = null, verb: Int? = null, vararg
                 }
             }
             LESS_THAN -> {
-                val (firstParam, secondParam, thirdParam) = intcodes.subList(i + 1, i + 4)
+                val [firstParam, secondParam, thirdParam] = intcodes.subList(i + 1, i + 4)
                 val firstValue = if (firstParamMode == IMMEDIATE) firstParam else intcodes[firstParam]
                 val secondValue = if (secondParamMode == IMMEDIATE) secondParam else intcodes[secondParam]
                 val result = if (firstValue < secondValue) 1 else 0
@@ -165,7 +165,7 @@ fun run(intcodes: MutableList<Int>, noun: Int? = null, verb: Int? = null, vararg
                 i += 4
             }
             EQUALS -> {
-                val (firstParam, secondParam, thirdParam) = intcodes.subList(i + 1, i + 4)
+                val [firstParam, secondParam, thirdParam] = intcodes.subList(i + 1, i + 4)
                 val firstValue = if (firstParamMode == IMMEDIATE) firstParam else intcodes[firstParam]
                 val secondValue = if (secondParamMode == IMMEDIATE) secondParam else intcodes[secondParam]
                 val result = if (firstValue == secondValue) 1 else 0

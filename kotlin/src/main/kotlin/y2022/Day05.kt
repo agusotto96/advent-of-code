@@ -40,7 +40,7 @@ enum class CraneModel : SelectCrates {
 
 fun DisarrangedCrane(file: File): DisarrangedCrane {
     val inputLines = file.readLines()
-    val (crateStacksLines, rearrangementStepsLines) = splitCraneInputLines(inputLines)
+    val [crateStacksLines, rearrangementStepsLines] = splitCraneInputLines(inputLines)
     val crateStacks = crateStacks(crateStacksLines)
     val rearrangementSteps = rearrangementSteps(rearrangementStepsLines)
     return DisarrangedCrane(crateStacks, rearrangementSteps)

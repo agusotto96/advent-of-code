@@ -11,7 +11,7 @@ fun races(file: File): List<Race> {
     val lines = file.readLines()
     val times = lines.first().removePrefix("Time:").split(" ").filter(String::isNotBlank).map(String::toLong)
     val distances = lines.last().removePrefix("Distance:").split(" ").filter(String::isNotBlank).map(String::toLong)
-    return times.zip(distances).map { (time, distance) -> Race(time, distance) }
+    return times.zip(distances).map { [time, distance] -> Race(time, distance) }
 }
 
 fun race(file: File): Race {

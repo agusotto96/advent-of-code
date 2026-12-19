@@ -14,8 +14,8 @@ fun EngineSchematic(file: File): EngineSchematic {
     val symbolPositions = mutableListOf<Position>()
     val gearPositions = mutableListOf<Position>()
     val digitPositions = mutableListOf<Pair<Int, Position>>()
-    for ((y, line) in file.readLines().withIndex()) {
-        for ((x, char) in line.withIndex()) {
+    for ([y, line] in file.readLines().withIndex()) {
+        for ([x, char] in line.withIndex()) {
             when {
                 char.isDigit() -> {
                     digitPositions += char.digitToInt() to (x to y)
@@ -35,24 +35,24 @@ fun EngineSchematic(file: File): EngineSchematic {
 }
 
 fun partNumbers(engineSchematic: EngineSchematic): List<Int> {
-    val (symbolPositions, _, numberPositions) = engineSchematic
+    (val symbolPositions, val numberPositions) = engineSchematic
     val symbolNeighborPositions = symbolPositions
-        .flatMap { (x, y) -> mooreNeighbors(x, y) }
+        .flatMap { [x, y] -> mooreNeighbors(x, y) }
         .toSet()
     return numberPositions
-        .filter { (_, positions) -> positions.any { it in symbolNeighborPositions } }
-        .map { (number, _) -> number }
+        .filter { [_, positions] -> positions.any { it in symbolNeighborPositions } }
+        .map { [number, _] -> number }
 }
 
 fun gearRatios(engineSchematic: EngineSchematic): List<Int> {
-    val (_, gearPositions, numberPositions) = engineSchematic
+    (val gearPositions, val numberPositions) = engineSchematic
     val numbersByPosition = numberPositions
-        .flatMapIndexed { index, (number, positions) -> positions.map { position -> position to (number to index) } }
+        .flatMapIndexed { index, [number, positions] -> positions.map { position -> position to (number to index) } }
         .toMap()
     return gearPositions
         .asSequence()
-        .map { (x, y) -> mooreNeighbors(x, y) }
-        .map { it.mapNotNull(numbersByPosition::get).distinctBy { (_, index) -> index }.map { (number, _) -> number } }
+        .map { [x, y] -> mooreNeighbors(x, y) }
+        .map { it.mapNotNull(numbersByPosition::get).distinctBy { [_, index] -> index }.map { [number, _] -> number } }
         .filter { it.size == 2 }
         .map { it.first() * it.last() }
         .toList()
@@ -62,10 +62,10 @@ fun numberPositions(digitPositions: List<Pair<Int, Position>>): List<Pair<Int, L
     val numberPositions = mutableListOf<Pair<Int, List<Position>>>()
     var number = 0
     var positions = mutableListOf<Position>()
-    for ((digit, position) in digitPositions) {
+    for ([digit, position] in digitPositions) {
         if (positions.isNotEmpty()) {
-            val (x, y) = position
-            val (lastX, lastY) = positions.last()
+            val [x, y] = position
+            val [lastX, lastY] = positions.last()
             if (lastX + 1 != x || lastY != y) {
                 numberPositions += number to positions
                 number = 0

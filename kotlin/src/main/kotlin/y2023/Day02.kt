@@ -17,7 +17,7 @@ fun games(file: File): List<Game> {
         for (set in splitLine.last().split("; ")) {
             val cubes = mutableMapOf<Color, Int>()
             for (cube in set.split(", ")) {
-                val (count, color) = cube.split(" ")
+                val [count, color] = cube.split(" ")
                 cubes[Color(color)!!] = count.toInt()
             }
             sets += cubes
@@ -38,7 +38,7 @@ fun Color(color: String): Color? =
 
 fun isPossibleGame(game: Game, bag: Map<Color, Int>): Boolean {
     for (set in game.sets) {
-        for ((color, count) in set) {
+        for ([color, count] in set) {
             if (count > (bag[color] ?: 0)) {
                 return false
             }
@@ -50,7 +50,7 @@ fun isPossibleGame(game: Game, bag: Map<Color, Int>): Boolean {
 fun minimumBagPower(game: Game): Int {
     val bag = mutableMapOf<Color, Int>()
     for (set in game.sets) {
-        for ((color, count) in set) {
+        for ([color, count] in set) {
             if (count > (bag[color] ?: 0)) {
                 bag[color] = count
             }

@@ -20,7 +20,7 @@ data class State(
 fun commands(file: File): List<Command> =
     file.readLines()
         .map { it.split(' ') }
-        .map { (commandStr, unitsStr) ->
+        .map { [commandStr, unitsStr] ->
             val units = unitsStr.toInt()
             when (commandStr) {
                 "forward" -> Forward(units)
@@ -33,21 +33,21 @@ fun commands(file: File): List<Command> =
 fun course(state: State, commands: List<Command>, action: (State, Command) -> State): Int =
     commands
         .fold(state, action)
-        .let { it.horizontalPosition * it.depth }
+        .let { (val horizontalPosition, val depth) -> horizontalPosition * depth }
 
 fun simpleAction(state: State, command: Command): State =
     when (command) {
-        is Forward -> state.copy(horizontalPosition = state.horizontalPosition + command.units)
         is Down -> state.copy(depth = state.depth + command.units)
         is Up -> state.copy(depth = state.depth - command.units)
+        is Forward -> state.copy(horizontalPosition = state.horizontalPosition + command.units)
     }
 
 fun complexAction(state: State, command: Command): State =
     when (command) {
+        is Down -> state.copy(aim = state.aim + command.units)
+        is Up -> state.copy(aim = state.aim - command.units)
         is Forward -> state.copy(
             horizontalPosition = state.horizontalPosition + command.units,
             depth = state.depth + state.aim * command.units,
         )
-        is Down -> state.copy(aim = state.aim + command.units)
-        is Up -> state.copy(aim = state.aim - command.units)
     }

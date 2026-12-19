@@ -12,7 +12,7 @@ fun historiesTotalSum(histories: List<List<Long>>): Long {
 }
 
 fun historyDiffs(history: List<Long>): List<List<Long>> {
-    val diff = history.windowed(2).map { (a, b) -> b - a }
+    val diff = history.windowed(2).map { [a, b] -> b - a }
     return if (diff.all { it == diff.first() }) {
         listOf(diff)
     } else {
