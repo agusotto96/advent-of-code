@@ -2,7 +2,7 @@ use std::{fs::File, io::BufRead, io::BufReader};
 
 pub fn depths(path: &str) -> Result<Vec<u128>, Box<dyn std::error::Error>> {
     File::open(path)
-        .map(|file| BufReader::new(file))?
+        .map(BufReader::new)?
         .lines()
         .map(|line| Ok(line?.parse::<u128>()?))
         .collect()
