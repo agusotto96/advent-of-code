@@ -86,8 +86,7 @@ func TestReadInt64sParseErrors(t *testing.T) {
 			if !strings.HasPrefix(err.Error(), "line 2: invalid integer: ") {
 				t.Errorf("error lacks line context: %v", err)
 			}
-			var numErr *strconv.NumError
-			if !errors.As(err, &numErr) {
+			if _, ok := errors.AsType[*strconv.NumError](err); !ok {
 				t.Errorf("error does not preserve strconv.NumError: %v", err)
 			}
 		})
