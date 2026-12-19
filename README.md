@@ -19,15 +19,15 @@ Tool versions are defined in [mise.toml](mise.toml).
 
 ## Editor
 
-VS Code is optional. The repository includes [recommended extensions](.vscode/extensions.json) and [workspace settings](.vscode/settings.json) for language support such as completion, documentation on hover, and code navigation.
+The repository includes [Zed project settings](.zed/settings.json) for language support such as completion, documentation on hover, and code navigation. Install the Kotlin, Gleam, and Haskell extensions; Go and Rust support is built in.
 
-Open the repository root with the development tools available to VS Code:
+Open the repository root with the development tools available to Zed:
 
 ```sh
-mise exec -- code .
+mise exec -- zed .
 ```
 
-Install the recommended extensions when prompted.
+The language servers are provided by the tools in `mise.toml`. You can also use another editor; setup and tests do not depend on Zed.
 
 ## Tests
 

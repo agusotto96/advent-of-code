@@ -1,9 +1,0 @@
-{
-    "recommendations": [
-        "golang.go",
-        "jetbrains.kotlin-server",
-        "rust-lang.rust-analyzer",
-        "gleam.gleam",
-        "haskell.haskell"
-    ]
-}
