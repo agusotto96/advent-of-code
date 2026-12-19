@@ -23,4 +23,4 @@ depthIncrements depths windowSize =
         & countIncrements
   where
     slidingWindow n xs = takeWhile ((== n) . length) $ map (take n) (tails xs)
-    countIncrements xs = length $ filter (uncurry (<)) (zip xs (tail xs))
+    countIncrements xs = length $ filter (uncurry (<)) (zip xs (drop 1 xs))
