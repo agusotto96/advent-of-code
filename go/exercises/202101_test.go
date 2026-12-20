@@ -64,3 +64,30 @@ func Test202101(t *testing.T) {
 		})
 	}
 }
+
+func BenchmarkDepthIncrements(b *testing.B) {
+	input, err := os.Open("../../inputs/202101.txt")
+	if err != nil {
+		b.Fatal(err)
+	}
+	defer input.Close()
+	depths, err := utils.ReadInt64s(input, 10000)
+	if err != nil {
+		b.Fatal(err)
+	}
+
+	for _, part := range []struct {
+		name       string
+		windowSize int
+	}{
+		{"part_1", 1},
+		{"part_2", 3},
+	} {
+		b.Run(part.name, func(b *testing.B) {
+			b.ReportAllocs()
+			for b.Loop() {
+				depthIncrements(depths, part.windowSize)
+			}
+		})
+	}
+}
