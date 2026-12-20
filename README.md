@@ -1,5 +1,7 @@
 # Advent of Code
 
+![Go Gopher and Rust Ferris exploring code and algorithm sketches together](docs/images/playground.jpg)
+
 This repository is a place to learn, experiment, and have fun with programming through Advent of Code. Each puzzle offers an opportunity to try a new language, explore a different way of thinking, or take a fresh look at a familiar problem.
 
 Getting the right answer is only part of the process. We also explore how languages influence the way we solve problems, how algorithmic choices affect performance and memory usage, and how to write clear, well-structured, reliable code. Some solutions focus on simplicity; others explore the abstractions, error handling, and attention to detail needed beyond a puzzle.
