@@ -8,6 +8,14 @@ internal class Day01 {
 
     private val input = File("../inputs/202101.txt")
 
+    @Test
+    fun largeInput() {
+        val depths = File("../inputs/202101-large.txt").useLines { depths(it) }
+        assertEquals(2_000_000, depths.size)
+        assertEquals(1_655_000, depthIncrements(depths, 1))
+        assertEquals(1_683_000, depthIncrements(depths, 3))
+    }
+
     private val example = """
         199
         200

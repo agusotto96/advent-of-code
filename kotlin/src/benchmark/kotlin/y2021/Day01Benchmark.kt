@@ -9,17 +9,17 @@ import kotlinx.benchmark.State
 @State(Scope.Benchmark)
 open class Day01Benchmark {
 
-    private lateinit var measurements: List<Int>
+    private lateinit var measurements: LongArray
 
     @Setup
     fun setup() {
-        measurements = File("../inputs/202101.txt").useLines { depths(it).toList() }
+        measurements = File("../inputs/202101-large.txt").useLines { depths(it) }
     }
 
     @Benchmark
-    fun part1(): Int = depthIncrements(measurements.asSequence(), 1)
+    fun part1(): Int = depthIncrements(measurements, 1)
 
     @Benchmark
-    fun part2(): Int = depthIncrements(measurements.asSequence(), 3)
+    fun part2(): Int = depthIncrements(measurements, 3)
 
 }

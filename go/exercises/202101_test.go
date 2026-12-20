@@ -65,13 +65,33 @@ func Test202101(t *testing.T) {
 	}
 }
 
+func TestDepthIncrementsLargeInput(t *testing.T) {
+	input, err := os.Open("../../inputs/202101-large.txt")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer input.Close()
+	depths, err := utils.ReadInt64s(input, 2000000)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(depths) != 2000000 {
+		t.Fatalf("got %d measurements, want 2000000", len(depths))
+	}
+	for _, part := range []struct{ windowSize, want int }{{1, 1655000}, {3, 1683000}} {
+		if got := depthIncrements(depths, part.windowSize); got != part.want {
+			t.Errorf("window %d: got %d, want %d", part.windowSize, got, part.want)
+		}
+	}
+}
+
 func BenchmarkDepthIncrements(b *testing.B) {
-	input, err := os.Open("../../inputs/202101.txt")
+	input, err := os.Open("../../inputs/202101-large.txt")
 	if err != nil {
 		b.Fatal(err)
 	}
 	defer input.Close()
-	depths, err := utils.ReadInt64s(input, 10000)
+	depths, err := utils.ReadInt64s(input, 2000000)
 	if err != nil {
 		b.Fatal(err)
 	}
