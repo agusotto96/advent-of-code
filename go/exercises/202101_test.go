@@ -51,7 +51,7 @@ func Test202101(t *testing.T) {
 		t.Fatalf("failed to open input file: %v", err)
 	}
 	defer input.Close()
-	depths, err := utils.ReadInt64s(input, 10000)
+	depths, err := utils.ReadInt64s(input)
 	if err != nil {
 		t.Fatalf("failed to read depths: %v", err)
 	}
@@ -71,7 +71,7 @@ func TestDepthIncrementsLargeInput(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer input.Close()
-	depths, err := utils.ReadInt64s(input, 2000000)
+	depths, err := utils.ReadInt64s(input)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -91,7 +91,7 @@ func BenchmarkDepthIncrements(b *testing.B) {
 		b.Fatal(err)
 	}
 	defer input.Close()
-	depths, err := utils.ReadInt64s(input, 2000000)
+	depths, err := utils.ReadInt64s(input)
 	if err != nil {
 		b.Fatal(err)
 	}

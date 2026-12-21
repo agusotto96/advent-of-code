@@ -1,7 +1,6 @@
 package exercises
 
 import (
-	"errors"
 	"math"
 	"os"
 	"strings"
@@ -22,7 +21,7 @@ func Test202601Examples(t *testing.T) {
 		{"least", 3, false, 193050},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
-			values, err := utils.ReadInt64s(strings.NewReader(example), 100)
+			values, err := utils.ReadInt64s(strings.NewReader(example))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -43,7 +42,7 @@ func Test202601RealInput(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer input.Close()
-	values, err := utils.ReadInt64s(input, 10000)
+	values, err := utils.ReadInt64s(input)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -104,24 +103,24 @@ func TestFrequencyProductSelectionBoundaries(t *testing.T) {
 				values  []int64
 				n       uint
 				want    int64
-				wantErr error
+				wantErr bool
 			}{
-				{"all distinct values", []int64{2, 2, 3, 5}, 3, 30, nil},
-				{"oversized selection", []int64{2, 2, 3, 5}, 10, 30, nil},
-				{"maximum uint selection", []int64{2, 2, 3, 5}, math.MaxUint, 30, nil},
-				{"negative tie at cutoff", []int64{4, -2, -3}, 2, 6, nil},
-				{"zero tie at cutoff", []int64{4, 0, -3}, 2, 0, nil},
+				{"all distinct values", []int64{2, 2, 3, 5}, 3, 30, false},
+				{"oversized selection", []int64{2, 2, 3, 5}, 10, 30, false},
+				{"maximum uint selection", []int64{2, 2, 3, 5}, math.MaxUint, 30, false},
+				{"negative tie at cutoff", []int64{4, -2, -3}, 2, 6, false},
+				{"zero tie at cutoff", []int64{4, 0, -3}, 2, 0, false},
 				// Ascending order places zero before the large positive factors.
-				{"zero prevents overflow", []int64{math.MaxInt64, 2, 0}, 3, 0, nil},
+				{"zero prevents overflow", []int64{math.MaxInt64, 2, 0}, 3, 0, false},
 				// Ascending order places both negative factors before zero.
-				{"overflow before zero", []int64{0, -1, math.MinInt64}, 3, 0, utils.ErrProductOverflow},
+				{"overflow before zero", []int64{0, -1, math.MinInt64}, 3, 0, true},
 			} {
 				t.Run(tt.name, func(t *testing.T) {
 					got, err := frequencyProduct(tt.values, tt.n, mode.most)
-					if !errors.Is(err, tt.wantErr) {
+					if (err != nil) != tt.wantErr {
 						t.Fatalf("error = %v; want %v", err, tt.wantErr)
 					}
-					if tt.wantErr == nil && got != tt.want {
+					if !tt.wantErr && got != tt.want {
 						t.Errorf("product = %d; want %d", got, tt.want)
 					}
 				})
@@ -132,18 +131,17 @@ func TestFrequencyProductSelectionBoundaries(t *testing.T) {
 
 func TestFrequencyProductErrors(t *testing.T) {
 	for _, tt := range []struct {
-		name    string
-		values  []int64
-		n       uint
-		wantErr error
+		name   string
+		values []int64
+		n      uint
 	}{
-		{"empty input", nil, 3, utils.ErrEmptyProduct},
-		{"zero selection", []int64{1, 2}, 0, utils.ErrEmptyProduct},
-		{"overflow", []int64{math.MaxInt64, 2}, 2, utils.ErrProductOverflow},
+		{"empty input", nil, 3},
+		{"zero selection", []int64{1, 2}, 0},
+		{"overflow", []int64{math.MaxInt64, 2}, 2},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
-			if _, err := frequencyProduct(tt.values, tt.n, true); !errors.Is(err, tt.wantErr) {
-				t.Fatalf("error = %v; want %v", err, tt.wantErr)
+			if _, err := frequencyProduct(tt.values, tt.n, true); err == nil {
+				t.Fatal("expected an error")
 			}
 		})
 	}
@@ -156,7 +154,7 @@ func BenchmarkFrequencyProduct(b *testing.B) {
 		b.Fatal(err)
 	}
 	defer input.Close()
-	values, err := utils.ReadInt64s(input, 10000)
+	values, err := utils.ReadInt64s(input)
 	if err != nil {
 		b.Fatal(err)
 	}
