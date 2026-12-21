@@ -2,7 +2,7 @@ package exercises
 
 // depthIncrements counts increases between consecutive window sums in O(N) time.
 // Nonpositive window sizes or fewer than two complete windows yield zero.
-func depthIncrements(depths []int64, windowSize int) int {
+func depthIncrements(depths []int, windowSize int) int {
 	if windowSize <= 0 {
 		return 0
 	}

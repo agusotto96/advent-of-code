@@ -21,7 +21,7 @@ func Test202601Examples(t *testing.T) {
 		{"least", 3, false, 193050},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
-			values, err := utils.ReadInt64s(strings.NewReader(example))
+			values, err := utils.ParseLines(strings.NewReader(example), parseInt64)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -42,7 +42,7 @@ func Test202601RealInput(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer input.Close()
-	values, err := utils.ReadInt64s(input)
+	values, err := utils.ParseLines(input, parseInt64)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -154,7 +154,7 @@ func BenchmarkFrequencyProduct(b *testing.B) {
 		b.Fatal(err)
 	}
 	defer input.Close()
-	values, err := utils.ReadInt64s(input)
+	values, err := utils.ParseLines(input, parseInt64)
 	if err != nil {
 		b.Fatal(err)
 	}
