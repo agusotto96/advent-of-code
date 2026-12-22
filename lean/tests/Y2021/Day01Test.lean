@@ -14,17 +14,19 @@ theorem zeroWindow (depths : List Nat) : depthIncrements depths 0 = 0 := by
   | nil => simp [depthIncrements]
   | cons first rest ih => simp_all [depthIncrements]
 
--- Without two complete windows, there are no increases to count.
-theorem oversizedWindow (depths : List Nat) (windowSize : Nat)
-    (h : depths.length ≤ windowSize) : depthIncrements depths windowSize = 0 := by
-  simp [depthIncrements, List.drop_eq_nil_of_le h]
-
 -- The number of increases cannot exceed the number of comparisons.
 theorem incrementsBound (depths : List Nat) (windowSize : Nat) :
     depthIncrements depths windowSize ≤ depths.length - windowSize := by
   unfold depthIncrements
   apply Nat.le_trans (List.length_filter_le _ _)
-  simp [List.length_zip, Nat.min_eq_right (Nat.sub_le ..)]
+  simp only [List.length_zip, List.length_drop]
+  omega
+
+-- Without two complete windows, there are no increases to count.
+theorem oversizedWindow (depths : List Nat) (windowSize : Nat)
+    (h : depths.length ≤ windowSize) : depthIncrements depths windowSize = 0 := by
+  have bound := incrementsBound depths windowSize
+  omega
 
 -- Equal measurements yield no increases, regardless of the window size.
 theorem constantDepths (depth count windowSize : Nat) :
