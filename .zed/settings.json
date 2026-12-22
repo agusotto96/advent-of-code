@@ -1,5 +1,10 @@
 {
     "lsp": {
+        "lean4-lsp": {
+            "settings": {
+                "lean_project_dir": "lean"
+            }
+        },
         "rust-analyzer": {
             "initialization_options": {
                 "linkedProjects": ["rust/Cargo.toml"]

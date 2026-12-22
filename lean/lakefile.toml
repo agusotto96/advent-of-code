@@ -1,0 +1,13 @@
+name = "advent-of-code"
+defaultTargets = ["Solutions"]
+testDriver = "Tests"
+
+[[lean_lib]]
+name = "Solutions"
+srcDir = "lib"
+roots = ["Y2021.Day01"]
+
+[[lean_lib]]
+name = "Tests"
+srcDir = "tests"
+roots = ["Y2021.Day01Test"]

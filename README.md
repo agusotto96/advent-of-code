@@ -21,7 +21,7 @@ Tool versions are defined in [mise.toml](mise.toml).
 
 ## Editor
 
-The repository includes [Zed project settings](.zed/settings.json) for language support such as completion, documentation on hover, and code navigation. Install the Kotlin, Gleam, and Haskell extensions; Go and Rust support is built in.
+The repository includes [Zed project settings](.zed/settings.json) for language support such as completion, documentation on hover, and code navigation. Install the Kotlin, Gleam, Haskell, and Lean 4 extensions; Go and Rust support is built in.
 
 Open the repository root with the development tools available to Zed:
 
@@ -49,4 +49,5 @@ mise run test:kotlin
 mise run test:rust
 mise run test:gleam
 mise run test:haskell
+mise run test:lean
 ```

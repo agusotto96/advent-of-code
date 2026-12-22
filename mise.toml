@@ -7,6 +7,7 @@ kotlin-lsp = "271.3588.0"
 gleam = "1.19.2"
 rust = { version = "1.100.1", components = ["rust-src", "rust-analyzer"] }
 erlang = "29.2"
+lean = "4.37.1"
 # Keep GHC compatible with Haskell Language Server.
 ghc = "9.14.1"
 hls = "2.15.0.0"
@@ -45,3 +46,8 @@ run = '"$(mise which gleam)" test'
 description = "Run Haskell tests"
 dir = "{{config_root}}/haskell"
 run = "cabal test --test-show-details=direct"
+
+[tasks."test:lean"]
+description = "Run Lean tests and check proofs"
+dir = "{{config_root}}/lean"
+run = "lake test"
